@@ -11,6 +11,8 @@
   --piece: #2a2e37;
   --contour: #6b7380;
   --trace: #16181d17;
+  /* Durée de l'intro : ce qui bouge dessous attend qu'elle découvre la page. */
+  --intro: 1100ms;
 }
 
 .sombre {
@@ -177,22 +179,91 @@ body {
   content: "−";
 }
 
+/* ---------- Intro : le nom se démonte et découvre la page ---------- */
+/* Invisible par défaut : seule l'animation l'affiche, il ne peut donc jamais rester sur la page. */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  overflow: clip;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* Une pièce par lettre. Ses bords bleus restent hors de l'écran tant qu'elle n'a pas bougé. */
+.intro-piece {
+  --sens: -1;
+  display: grid;
+  place-items: center;
+  margin-block: -4px;
+  background: var(--carbone);
+  box-shadow: 0 0 0 1px var(--carbone); /* pas de jour entre deux pièces */
+  border-block: 3px solid var(--accent);
+}
+
+.intro-piece:nth-child(even) {
+  --sens: 1;
+}
+
+.intro-lettre {
+  color: #eceef1;
+  font-size: 12.5vw;
+}
+
+@keyframes intro-voile {
+  0%,
+  99% {
+    visibility: visible;
+  }
+  100% {
+    visibility: hidden;
+  }
+}
+
+@keyframes intro-devisser {
+  to {
+    transform: translateY(calc(var(--sens) * 0.32em)) rotate(calc(var(--sens) * 10deg));
+  }
+}
+
+@keyframes intro-partir {
+  to {
+    transform: translateY(calc(var(--sens) * 101%));
+  }
+}
+
 /* ---------- Petites animations ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  /* Le titre se découvre ligne après ligne, une seule fois, à l'arrivée. */
+  /* Chaque lettre se dévisse, puis sa pièce part : la dernière a disparu à la fin de --intro. */
+  .intro {
+    animation: intro-voile var(--intro) linear both;
+  }
+  .intro-lettre {
+    animation: intro-devisser 240ms cubic-bezier(0.23, 1, 0.32, 1) calc(220ms + var(--i) * 40ms)
+      forwards;
+  }
+  .intro-piece {
+    animation: intro-partir 400ms cubic-bezier(0.77, 0, 0.175, 1) calc(500ms + var(--i) * 40ms)
+      forwards;
+  }
+
+  /* Le titre se découvre ligne après ligne, une seule fois, quand l'intro s'ouvre. */
   .hero-titre > span {
-    animation: decouvrir 600ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
+    animation: decouvrir 600ms cubic-bezier(0.23, 1, 0.32, 1) calc(var(--intro) - 400ms) backwards;
   }
   .hero-titre > span:nth-child(2) {
-    animation-delay: 90ms;
+    animation-delay: calc(var(--intro) - 310ms);
   }
   .hero-titre > span:nth-child(3) {
-    animation-delay: 180ms;
+    animation-delay: calc(var(--intro) - 220ms);
   }
 
   /* Le dessin du volant se pose en tournant, juste avant de passer en 3D. */
   .dessin-arrive {
-    animation: poser 650ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
+    animation: poser 650ms cubic-bezier(0.23, 1, 0.32, 1) calc(var(--intro) - 350ms) backwards;
   }
   @keyframes poser {
     from {

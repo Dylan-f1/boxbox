@@ -62,9 +62,13 @@ témoins qui s'allument à la fin.
 - L'image n'est recalculée que si quelque chose bouge, et seulement quand le volant est à l'écran.
 
 ## Mouvement
-- Arrivée en haut de page : le dessin SVG se pose en tournant (0,65 s) ; à 0,8 s la 3D le remplace
-  en vue éclatée, les pièces claquent une à une (1,7 s) pendant que le volant pivote, puis un choc
-  (lumière bleue, léger grossissement) et les témoins s'allument en rafale.
+- Intro (1,1 s, `--intro`) : « BOXBOX » sur carbone ; les lettres se dévissent l'une après l'autre,
+  puis l'écran se sépare en six pièces à liseré bleu qui partent vers le haut et le bas. En CSS seul,
+  sans clic possible dessus, absente en mouvement réduit.
+- Arrivée en haut de page : pendant que l'intro s'ouvre, le titre se découvre et le dessin SVG se
+  pose en tournant (0,65 s) ; 0,3 s après l'intro la 3D le remplace en vue éclatée, les pièces
+  claquent une à une (1,7 s) pendant que le volant pivote, puis un choc (lumière bleue, léger
+  grossissement) et les témoins s'allument en rafale.
 - Défilement : montage réversible, lié à la position, sans durée imposée.
 - Boutons : léger enfoncement au clic.
 - Volant monté : la rampe de témoins suit un régime moteur simulé (montée, rupteur, rapport suivant).

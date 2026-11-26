@@ -1,6 +1,14 @@
 # État du projet — Boxbox (ex « Moyeu », dossier local `moyeu`)
 
 ## Reprendre ici
+- **2026-11-26, 11 h 36 : intro « Boxbox se démonte » envoyée en ligne** (accord de Dylan).
+  `npm run lint` et `npm run build` passent. Vérifiée en local en 1440 et 375 px par images arrêtées à
+  des instants précis (panneau du navigateur masqué) : mouvement à vitesse réelle à regarder par
+  Dylan. Mouvement réduit contrôlé dans la feuille de style seulement. Pas de son (décision).
+- **2026-11-26, 11 h 26 : en ligne sur https://boxbox-theta.vercel.app.** Vérifié en ligne : titre (55),
+  description (142), canonical, og, h1 unique, JSON-LD Product, `robots.txt`, `sitemap.xml`, image de
+  partage, icône ; 375 px sans débordement, console sans erreur. Reste : Lighthouse et vrai téléphone.
+  Les deux points ci-dessous sur l'import Vercel sont faits. Cette note n'est pas encore poussée.
 - **2026-11-26, 11 h 20** : renommé en Boxbox, arrivée du volant refaite, lint et build passent.
   Poussé sur le dépôt public `Dylan-f1/boxbox`. Reste : import dans Vercel par Dylan, puis contrôle
   de l'adresse canonique et Lighthouse sur le site en ligne.

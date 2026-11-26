@@ -42,3 +42,8 @@
 - Titre d'onglet commençant par le nom ; nouvelle icône (deux boîtes décalées), icône par défaut
   de Next supprimée.
 - Dépôt GitHub public `Dylan-f1/boxbox` (accord de Dylan).
+- **Intro à l'arrivée** (demande de Dylan) : le nom couvre l'écran puis se démonte pour découvrir la
+  page. Une pièce par lettre, en CSS seul. Jouée à chaque chargement : la mémoriser « une fois par
+  visite » demandait un script avant affichage, et le pitch montre l'intro en rechargeant la page.
+- **Pas de son** (Dylan) : les navigateurs le bloquent sans clic, et ni écran « Démarrer » ni bouton
+  n'ont été retenus.

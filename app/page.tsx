@@ -4,6 +4,7 @@ import Commande from "@/components/Commande";
 import DonneesProduit from "@/components/DonneesProduit";
 import Hero from "@/components/Hero";
 import Histoire from "@/components/Histoire";
+import Intro from "@/components/Intro";
 import Probleme from "@/components/Probleme";
 import Questions from "@/components/Questions";
 import Solution from "@/components/Solution";
@@ -13,6 +14,8 @@ import { SITE } from "@/data/site";
 export default function Page() {
   return (
     <>
+      <Intro />
+
       <header className="bg-fond text-texte">
         <div className="cadre flex min-h-[5.5rem] items-center justify-between gap-4">
           <p className="titre text-2xl">{SITE.nom}</p>

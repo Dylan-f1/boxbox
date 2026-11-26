@@ -48,9 +48,12 @@ export default function Volant3D({
 
   useEffect(() => {
     let annule = false;
-    // En haut de page, le dessin reste un instant à l'écran avant que la 3D prenne sa place.
+    // En haut de page, la 3D attend la fin de l'intro, puis laisse voir le dessin un instant.
     const animer = mode === "hero" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const pause = new Promise((fin) => setTimeout(fin, animer ? 800 : 0));
+    const intro = animer ? document.querySelector("[data-intro]") : null;
+    const pause = Promise.allSettled(
+      intro?.getAnimations({ subtree: true }).map((animation) => animation.finished) ?? [],
+    ).then(() => new Promise((fin) => setTimeout(fin, animer ? 300 : 0)));
     Promise.all([import("@/lib/scene3d"), pause])
       .then(([{ creerScene }]) => {
         if (annule || !canvas.current) return;
