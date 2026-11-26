@@ -1,0 +1,393 @@
+@import "tailwindcss";
+
+/* Palette : fibre de carbone, aluminium clair et bleu d'aluminium anodisé. */
+:root {
+  --carbone: #16181d;
+  --accent: #1f5bff;
+  --sur-accent: #ffffff;
+  --fond: #eceef1;
+  --texte: #16181d;
+  --doux: #484f5a;
+  --piece: #2a2e37;
+  --contour: #6b7380;
+  --trace: #16181d17;
+}
+
+.sombre {
+  --fond: #16181d;
+  --texte: #eceef1;
+  --doux: #b7bdc7;
+  --piece: #2a2e37;
+  --contour: #aab1bd;
+  --trace: #eceef114;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #0f1115;
+    --texte: #eceef1;
+    --doux: #aab1bd;
+    --contour: #aab1bd;
+    --trace: #eceef112;
+  }
+  .sombre {
+    --fond: #1c1f26;
+  }
+}
+
+@theme inline {
+  --color-carbone: var(--carbone);
+  --color-accent: var(--accent);
+  --color-sur-accent: var(--sur-accent);
+  --color-fond: var(--fond);
+  --color-texte: var(--texte);
+  --color-doux: var(--doux);
+  --font-sans: var(--font-archivo);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--fond);
+  color: var(--texte);
+  font-family: var(--font-archivo), sans-serif;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.cadre {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+}
+
+/* Les titres mêlent une linéale très large et une police à empattements. */
+.titre {
+  font-family: var(--font-archivo), sans-serif;
+  font-stretch: 125%;
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+
+.serif {
+  font-family: var(--font-gloock), serif;
+  font-weight: 400;
+  font-stretch: normal;
+  text-transform: none;
+  letter-spacing: -0.015em;
+}
+
+.h2 {
+  font-size: clamp(2rem, 5.6vw, 4.75rem);
+}
+
+.h2 .serif {
+  display: block;
+  line-height: 1.05;
+}
+
+.hero-titre {
+  font-size: clamp(2.15rem, 5.6vw, 5.25rem);
+}
+
+.hero-titre .serif {
+  font-size: 1.12em;
+  line-height: 1.02;
+}
+
+.puce::before {
+  content: "";
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.5rem;
+  background: var(--accent);
+}
+
+.final {
+  --doux: #ffffff;
+}
+
+.final .bouton {
+  background: var(--carbone);
+  color: #ffffff;
+}
+
+.final .bouton span {
+  border-color: #ffffff55;
+}
+
+.final .puce::before {
+  background: #ffffff;
+}
+
+.bouton {
+  cursor: pointer;
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.bouton:active {
+  transform: scale(0.97);
+}
+
+.commande::backdrop {
+  background: #0f1115cc;
+}
+
+.choix:has(input:checked) {
+  background: var(--texte);
+  color: var(--fond);
+}
+
+.choix:has(input:focus-visible),
+.pastille:has(input:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.pastille {
+  border-radius: 999px;
+  border: 3px solid transparent;
+  padding: 3px;
+}
+
+.pastille:has(input:checked) {
+  border-color: var(--texte);
+}
+
+.question summary::-webkit-details-marker {
+  display: none;
+}
+
+.question summary::after {
+  content: "+";
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.question[open] summary::after {
+  content: "−";
+}
+
+/* ---------- Petites animations ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Le titre se découvre ligne après ligne, une seule fois, à l'arrivée. */
+  .hero-titre > span {
+    animation: decouvrir 600ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
+  }
+  .hero-titre > span:nth-child(2) {
+    animation-delay: 90ms;
+  }
+  .hero-titre > span:nth-child(3) {
+    animation-delay: 180ms;
+  }
+
+  /* Le dessin du volant se pose en tournant, juste avant de passer en 3D. */
+  .dessin-arrive {
+    animation: poser 650ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
+  }
+  @keyframes poser {
+    from {
+      opacity: 0;
+      scale: 0.82;
+      rotate: -14deg;
+    }
+  }
+
+  /* L'étape en cours change sans à-coup. */
+  .etape,
+  .choix {
+    transition:
+      background-color 180ms ease-out,
+      color 180ms ease-out;
+  }
+
+  /* La fenêtre de commande monte à l'ouverture. */
+  .commande {
+    opacity: 0;
+    translate: 0 1rem;
+    transition:
+      opacity 200ms ease-out,
+      translate 200ms cubic-bezier(0.23, 1, 0.32, 1),
+      overlay 200ms allow-discrete,
+      display 200ms allow-discrete;
+  }
+  .commande:popover-open {
+    opacity: 1;
+    translate: 0 0;
+  }
+  @starting-style {
+    .commande:popover-open {
+      opacity: 0;
+      translate: 0 1rem;
+    }
+  }
+
+  /* La réponse se déplie (navigateurs récents ; ailleurs elle s'ouvre d'un coup). */
+  .question {
+    interpolate-size: allow-keywords;
+  }
+  .question::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 220ms cubic-bezier(0.23, 1, 0.32, 1),
+      content-visibility 220ms allow-discrete;
+  }
+  .question[open]::details-content {
+    block-size: auto;
+  }
+}
+
+@keyframes decouvrir {
+  from {
+    clip-path: inset(-0.2em 100% -0.2em 0);
+    translate: -0.35em 0;
+  }
+  to {
+    clip-path: inset(-0.2em 0 -0.2em 0);
+    translate: 0 0;
+  }
+}
+
+/* ---------- Montage au défilement ---------- */
+/* --p va de 0 à 1 pendant que la scène reste fixe. Par défaut : volant monté. */
+.montage {
+  height: 460svh;
+}
+
+.montage-fixe {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 1rem;
+  height: 100svh;
+  padding-block: 1rem;
+  overflow: clip;
+}
+
+.montage-volant {
+  min-height: 0;
+  padding: 0.5rem;
+}
+
+@media (min-width: 64rem) {
+  .montage-fixe {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    align-items: center;
+    gap: 3rem;
+  }
+  .montage-volant {
+    height: 78svh;
+  }
+}
+
+.montage .piece {
+  --t: clamp(0, calc((var(--p, 1) - var(--debut)) / 0.16), 1);
+  --reste: calc((1 - var(--t)) * (1 - var(--t)));
+  transform: translate(calc(var(--x) * var(--reste)), calc(var(--y) * var(--reste)))
+    rotate(calc(var(--r) * var(--reste))) scale(calc(1 + var(--s) * var(--reste)));
+  opacity: calc(var(--t) * 2.5);
+}
+
+.montage .temoin {
+  opacity: clamp(0.15, calc((var(--p, 1) - var(--debut)) * 90), 1);
+}
+
+.etape {
+  display: grid;
+  grid-template-columns: 1.75rem 1fr auto;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  border-top: 1px solid color-mix(in srgb, var(--texte) 20%, transparent);
+}
+
+.etape[data-etat="active"] {
+  background: var(--accent);
+  color: var(--sur-accent);
+}
+
+.etape[data-etat="attente"] {
+  color: var(--doux);
+}
+
+/* Sur téléphone, seule la pièce en cours est affichée. */
+@media (max-width: 63.99rem) {
+  .etape:not([data-etat="active"]) {
+    display: none;
+  }
+  .montage-texte ol:not(:has([data-etat="active"]))::after {
+    content: "Volant monté : il ne reste qu'à le brancher.";
+    display: block;
+    padding-block: 0.75rem;
+    font-weight: 700;
+  }
+}
+
+/* Petit téléphone : le texte s'allège pour laisser de la place au volant. */
+@media (max-width: 63.99rem) and (orientation: portrait) and (max-height: 42rem) {
+  .montage-texte > p,
+  .etape-detail {
+    display: none;
+  }
+  .montage-choix {
+    margin-top: 0.75rem;
+    gap: 0.5rem 1rem;
+  }
+  .montage-choix legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* Téléphone couché : volant et texte côte à côte, sinon le volant n'a plus de place. */
+@media (max-width: 63.99rem) and (orientation: landscape) and (max-height: 36rem) {
+  .montage-fixe {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    align-items: center;
+  }
+  .montage-volant {
+    height: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .montage {
+    height: auto;
+  }
+  .montage-fixe {
+    position: static;
+    height: auto;
+  }
+  .montage-volant {
+    height: min(60svh, 90vw);
+  }
+  .montage .piece {
+    transform: none;
+    opacity: 1;
+  }
+  .montage .temoin {
+    opacity: 1;
+  }
+  .etape {
+    display: grid !important;
+  }
+}
